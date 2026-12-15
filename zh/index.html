@@ -486,12 +486,9 @@ async function submitInquiry(e){
   for(var k=0;k<dots.length;k++){
     (function(k){ dots[k].addEventListener('click',function(){ show(k); start(); }); })(k);
   }
-  hero.addEventListener('mouseenter',stop);
-  hero.addEventListener('mouseleave',start);
   document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
   show(0);
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce){ start(); }
+  start();
 })();
 </script>
 </body>
