@@ -35,28 +35,41 @@
   </div>
 </header>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="slant"></div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <div class="kicker">Suqian Jiayang Machinery · Est. 2022</div>
-      <h1>One source for <em>agricultural pumps</em>, engines &amp; every part behind them</h1>
-      <p class="sub">From 2-inch field pumps to 1000 m³/h trailer pump stations — supplied as a complete program with OEM branding, neutral packing and numbered spare parts your customers can buy locally.</p>
-      <div class="hero-cta">
-        <a class="btn btn-red" href="products.html">Browse the Catalog</a>
-        <a class="btn btn-line" href="https://wa.me/8615150718118">WhatsApp: +86 151 5071 8118</a>
+<!-- HERO：双 banner 自动轮播（7 秒切换） -->
+<section class="hero hero-slider" id="heroSlider">
+  <div class="hero-slide hero-slide-1 is-active">
+    <div class="slant"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="kicker">Suqian Jiayang Machinery · Est. 2022</div>
+        <h1>One source for <em>agricultural pumps</em>, engines &amp; every part behind them</h1>
+        <p class="sub">From 2-inch field pumps to 1000 m³/h trailer pump stations — supplied as a complete program with OEM branding, neutral packing and numbered spare parts your customers can buy locally.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="products.html">Browse the Catalog</a>
+          <a class="btn btn-line" href="https://wa.me/8615150718118">WhatsApp: +86 151 5071 8118</a>
+        </div>
+        <div class="chips">
+          <span class="chip">Source factory <b>+ trading</b></span>
+          <span class="chip"><b>8</b> product categories</span>
+          <span class="chip">OEM &amp; <b>neutral packing</b></span>
+          <span class="chip">Exported to <b>3 continents</b></span>
+        </div>
       </div>
-      <div class="chips">
-        <span class="chip">Source factory <b>+ trading</b></span>
-        <span class="chip"><b>8</b> product categories</span>
-        <span class="chip">OEM &amp; <b>neutral packing</b></span>
-        <span class="chip">Exported to <b>3 continents</b></span>
+      <div class="hero-img">
+        <img src="img/products/hero-new.jpg" alt="JAYARON gasoline engine water pump with white tank">
       </div>
     </div>
-    <div class="hero-img">
-      <img src="img/products/hero-new.jpg" alt="JAYARON gasoline engine water pump with white tank">
-    </div>
+  </div>
+  <a class="hero-slide hero-slide-banner" href="products.html" aria-label="Explore the JAYARON mixed container program">
+    <picture>
+      <source media="(max-width: 600px)" srcset="img/banner-container-en-m.jpg">
+      <source media="(max-width: 960px)" srcset="img/banner-container-en-t.jpg">
+      <img src="img/banner-container-en.jpg" alt="Every pump. One container. JAYARON mixed container program">
+    </picture>
+  </a>
+  <div class="hero-dots" role="tablist" aria-label="Banner slides">
+    <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1: JAYARON company"></button>
+    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 2: Mixed container program"></button>
   </div>
 </section>
 
@@ -453,6 +466,32 @@ async function submitInquiry(e){
   } finally { btn.disabled=false; }
   return false;
 }
+</script>
+<script>
+(function(){
+  var hero=document.getElementById('heroSlider');
+  if(!hero) return;
+  var slides=hero.querySelectorAll('.hero-slide');
+  var dots=hero.querySelectorAll('.hero-dot');
+  var i=0, timer=null, DURATION=7000;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    for(var k=0;k<slides.length;k++){ slides[k].classList.toggle('is-active',k===i); }
+    for(var k=0;k<dots.length;k++){ dots[k].classList.toggle('is-active',k===i); dots[k].setAttribute('aria-selected',k===i?'true':'false'); }
+  }
+  function next(){ show(i+1); }
+  function start(){ stop(); timer=setInterval(next,DURATION); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  for(var k=0;k<dots.length;k++){
+    (function(k){ dots[k].addEventListener('click',function(){ show(k); start(); }); })(k);
+  }
+  hero.addEventListener('mouseenter',stop);
+  hero.addEventListener('mouseleave',start);
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+  show(0);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){ start(); }
+})();
 </script>
 </body>
 </html>

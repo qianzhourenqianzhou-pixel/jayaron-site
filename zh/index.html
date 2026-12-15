@@ -36,28 +36,41 @@
   </div>
 </header>
 
-<!-- 首屏 -->
-<section class="hero">
-  <div class="slant"></div>
-  <div class="wrap">
-    <div class="hero-copy">
-      <div class="kicker">宿迁嘉扬机械 · 2022 年成立</div>
-      <h1>农用<em>水泵</em>、发动机与背后每一颗配件的同一货源</h1>
-      <p class="sub">从 2 寸田间泵到 1000 m³/h 拖车泵站——以完整供货计划交付：OEM 贴牌、中性包装、编号配件，让您的客户在当地就能买到维修件。</p>
-      <div class="hero-cta">
-        <a class="btn btn-red" href="products.html">浏览产品目录</a>
-        <a class="btn btn-line" href="https://wa.me/8615150718118">WhatsApp: +86 151 5071 8118</a>
+<!-- HERO：双 banner 自动轮播（7 秒切换） -->
+<section class="hero hero-slider" id="heroSlider">
+  <div class="hero-slide hero-slide-1 is-active">
+    <div class="slant"></div>
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="kicker">宿迁嘉扬机械 · 2022 年成立</div>
+        <h1>农用<em>水泵</em>、发动机与背后每一颗配件的同一货源</h1>
+        <p class="sub">从 2 寸田间泵到 1000 m³/h 拖车泵站——以完整供货计划交付：OEM 贴牌、中性包装、编号配件，让您的客户在当地就能买到维修件。</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="products.html">浏览产品目录</a>
+          <a class="btn btn-line" href="https://wa.me/8615150718118">WhatsApp: +86 151 5071 8118</a>
+        </div>
+        <div class="chips">
+          <span class="chip">源头工厂 <b>+ 贸易</b></span>
+          <span class="chip"><b>8</b> 大产品分类</span>
+          <span class="chip">OEM 与<b>中性包装</b></span>
+          <span class="chip">出口<b>3 大洲</b></span>
+        </div>
       </div>
-      <div class="chips">
-        <span class="chip">源头工厂 <b>+ 贸易</b></span>
-        <span class="chip"><b>8</b> 大产品分类</span>
-        <span class="chip">OEM 与<b>中性包装</b></span>
-        <span class="chip">出口<b>3 大洲</b></span>
+      <div class="hero-img">
+        <img src="../img/products/hero-new.jpg" alt="嘉扬汽油机水泵，白色油箱">
       </div>
     </div>
-    <div class="hero-img">
-      <img src="../img/products/hero-new.jpg" alt="嘉扬汽油机水泵，白色油箱">
-    </div>
+  </div>
+  <a class="hero-slide hero-slide-banner" href="products.html" aria-label="了解 JAYARON 混装整柜计划">
+    <picture>
+      <source media="(max-width: 600px)" srcset="../img/banner-container-zh-m.jpg">
+      <source media="(max-width: 960px)" srcset="../img/banner-container-zh-t.jpg">
+      <img src="../img/banner-container-zh.jpg" alt="全品类水泵 一柜发齐 — JAYARON 混装整柜计划">
+    </picture>
+  </a>
+  <div class="hero-dots" role="tablist" aria-label="首屏轮播">
+    <button type="button" class="hero-dot is-active" role="tab" aria-selected="true" aria-label="第 1 屏：嘉扬机械"></button>
+    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="第 2 屏：混装整柜计划"></button>
   </div>
 </section>
 
@@ -454,6 +467,32 @@ async function submitInquiry(e){
   } finally { btn.disabled=false; }
   return false;
 }
+</script>
+<script>
+(function(){
+  var hero=document.getElementById('heroSlider');
+  if(!hero) return;
+  var slides=hero.querySelectorAll('.hero-slide');
+  var dots=hero.querySelectorAll('.hero-dot');
+  var i=0, timer=null, DURATION=7000;
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    for(var k=0;k<slides.length;k++){ slides[k].classList.toggle('is-active',k===i); }
+    for(var k=0;k<dots.length;k++){ dots[k].classList.toggle('is-active',k===i); dots[k].setAttribute('aria-selected',k===i?'true':'false'); }
+  }
+  function next(){ show(i+1); }
+  function start(){ stop(); timer=setInterval(next,DURATION); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  for(var k=0;k<dots.length;k++){
+    (function(k){ dots[k].addEventListener('click',function(){ show(k); start(); }); })(k);
+  }
+  hero.addEventListener('mouseenter',stop);
+  hero.addEventListener('mouseleave',start);
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+  show(0);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){ start(); }
+})();
 </script>
 </body>
 </html>
